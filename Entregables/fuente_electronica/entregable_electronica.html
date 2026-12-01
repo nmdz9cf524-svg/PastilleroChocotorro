@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Diseño electrónico DoseMec</title>
+<style>
+  @page { size: letter; margin: 13mm 13mm 15mm 13mm; }
+  @page rot { size: letter; margin: 8mm; }
+  :root { --ink: #1b1f24; --muted: #5b6470; --line: #b9bfc8; --lila: #e6e1ee; --azul: #b9dde6; --gris: #dcdcdc; --durazno: #fad7bd; --oliva: #c8c39d; --head: #1f5f8b; }
+  * { box-sizing: border-box; }
+  html, body { width: 189.9mm; }
+  body { margin: 0; color: var(--ink); background: #fff; font: 9.6pt/1.36 "Liberation Sans", Arial, Helvetica, sans-serif; }
+  h1 { font-size: 13pt; margin: 0 0 3px; font-weight: 400; letter-spacing: .01em; }
+  .sub { margin: 0 0 8px; }
+  .obj { border: 1px solid #9cc8bd; padding: 6px 8px; margin-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { padding: 4px 6px; vertical-align: top; text-align: left; }
+  .info td { padding: 4px 6px; }
+  .info td.k { width: 16%; color: #333; }
+  .info td.v { width: 34%; font-weight: 700; }
+  .box { display: inline-block; margin-right: 8px; white-space: nowrap; font-weight: 400; color: #8a9099; }
+  .box::before { content: "☐ "; }
+  .box.on { color: var(--ink); font-weight: 700; }
+  .box.on::before { content: "☑ "; color: var(--head); }
+  .rule { margin: 8px 0; }
+  .sec { padding: 6px 8px; margin: 14px 0 6px; font-weight: 700; font-size: 10.5pt; }
+  .lila { background: var(--lila); } .azul { background: var(--azul); } .gris { background: var(--gris); } .durazno { background: var(--durazno); } .oliva { background: var(--oliva); }
+  .hint { border: 1px solid #9cc8bd; padding: 5px 8px; margin: 6px 0 8px; font-size: 9pt; }
+  .req td { border-bottom: 1px solid #fff; }
+  .req td:first-child { width: 30%; font-weight: 700; }
+  .grid td, .grid th { border: 1px solid #555; }
+  .grid th { font-weight: 700; }
+  .bom { font-size: 8.2pt; }
+  .bom td, .bom th { padding: 3px 4px; }
+  .bom th { background: var(--azul); }
+  .bom td.e { white-space: nowrap; }
+  .conn { font-size: 8.3pt; }
+  .conn th { background: var(--durazno); }
+  .conn td, .conn th { padding: 2px 4px; }
+  .val { font-size: 8.6pt; }
+  .val th { background: var(--oliva); }
+  .val td:nth-child(2) { white-space: nowrap; width: 22%; }
+  .val td:first-child { width: 27%; }
+  .fig { border: 1px solid var(--line); padding: 6px; text-align: center; margin: 6px 0; }
+  .fig .cap { text-align: left; font-weight: 700; margin-bottom: 4px; }
+  .fig img { max-width: 100%; display: block; margin: 0 auto; }
+  .fig .note { text-align: left; font-size: 8.6pt; color: #333; margin-top: 4px; }
+  .check td { border-bottom: 1px solid #fff; }
+  .check td:first-child { width: 34%; }
+  .two { display: flex; gap: 8px; align-items: flex-start; }
+  .two > div { flex: 1; min-width: 0; }
+  pre.term { margin: 0; background: #14181d; color: #d6dde5; font: 7.4pt/1.35 "DejaVu Sans Mono", monospace; padding: 8px 10px; white-space: pre; text-align: left; overflow: hidden; }
+  pre.term .ok { color: #6fd39a; font-weight: 700; }
+  ul.tight { margin: 4px 0 0 18px; padding: 0; }
+  ul.tight li { margin: 1px 0; }
+  .muted { color: var(--muted); }
+  .pb { break-before: page; }
+  .avoid { break-inside: avoid; }
+  .rotpage { page: rot; break-before: page; break-after: page; text-align: center; }
+  .rotpage img { height: 236mm; display: block; margin: 0 auto; }
+  .rotpage .cap { font-size: 8.5pt; text-align: left; margin-bottom: 2mm; }
+  code { font: 8.4pt "DejaVu Sans Mono", monospace; }
+</style>
+</head>
+<body>
+
+<h1>ENTREGABLE: DISEÑO Y ENSAMBLAJE ELECTRÓNICO</h1>
+<p class="sub">Prototipos Electromecánicos · Etapa previa al montaje físico definitivo</p>
+<div class="obj">OBJETIVO: documentar de forma clara cómo estará formado y conectado el sistema electrónico del prototipo antes de realizar el montaje definitivo. El entregable debe permitir identificar requisitos eléctricos, componentes, conexiones, distribución física y validaciones básicas.</div>
+
+<table class="info">
+  <tr><td class="k">Proyecto:</td><td class="v">Pastillero automático DoseMec (Pastillero V4)</td><td class="k">Equipo:</td><td class="v">DOSEMEC</td></tr>
+  <tr><td class="k">Integrantes:</td><td class="v" style="font-weight:400">Andrés Imanol González Castellanos · Paulo Fabián Ruiz Castillo · Luis Antonio Olmos Gómez · Juan Alberto Salinas Chávez · Jeshua Romero Villalobos</td><td class="k">Fecha:</td><td class="v">1 de diciembre de 2026</td></tr>
+  <tr><td class="k">Software EDA:</td><td class="v">KiCad 7.0.11 (Eeschema)</td><td class="k">Versión del diseño:</td><td class="v">V4.1, electrónica para el montaje definitivo</td></tr>
+  <tr><td class="k">Tipo de montaje previsto:</td><td class="v"><span class="box">Protoboard</span><span class="box on">Perfboard</span><span class="box">PCB</span><br><span class="box on">Otro: módulos fijos en la carcasa</span></td><td class="k">Estado:</td><td class="v"><span class="box">Borrador</span><span class="box on">Revisado</span></td></tr>
+</table>
+<p class="rule">Regla del entregable: el diagrama debe coincidir con los componentes reales que planean utilizar y con la forma en que posteriormente los conectarán. Los módulos (ESP32 DevKit, módulo ULN2003, motor 28BYJ-48 y pulsador 6×6) son los mismos que ya funcionan en el prototipo físico V4. En las pruebas estaban en protoboard; aquí se define el montaje fijo dentro de la carcasa.</p>
+
+<div class="sec lila">1. Requerimientos eléctricos y arquitectura del sistema</div>
+<div class="hint">Antes del esquema, definan los valores y restricciones que condicionan el circuito: voltajes, alimentación, señales, actuadores y bloques principales.</div>
+<table class="req lila">
+  <tr><td>Fuente de alimentación prevista</td><td>Adaptador de pared de 5 V DC / 2 A, con plug de 5.5 × 2.1 mm y centro positivo. En las pruebas se usó un módulo de alimentación MB102 en protoboard.</td></tr>
+  <tr><td>Voltajes principales del sistema</td><td>5 V para el motor, el ULN2003, el VIN del ESP32 y el zumbador (≈ 4.6 V después del diodo D1). 3.3 V para la lógica del ESP32, que genera su propio regulador.</td></tr>
+  <tr><td>Controlador principal</td><td>ESP32 DevKit V1 (módulo ESP32-WROOM-32, 30 pines)</td></tr>
+  <tr><td>Actuadores principales</td><td>Motor paso a paso 28BYJ-48 de 5 V con driver ULN2003 (30° por pulsación) y zumbador activo opcional</td></tr>
+  <tr><td>Sensores / entradas</td><td>Un pulsador táctil de 6 × 6 mm en la tapa de servicio (GPIO23, con pull-up interno). No hay sensor de posición; la mejora prevista es un sensor hall A3144.</td></tr>
+  <tr><td>Comunicación</td><td>UART por USB (programación y monitor serie a 115200). No se usan Wi-Fi ni BLE.</td></tr>
+  <tr><td>Restricciones importantes</td><td>
+    <ul class="tight">
+      <li>Consumo: motor ≈ 240 mA al girar y ESP32 ≈ 80 mA, en total &lt; 0.5 A.</li>
+      <li>Lógica de 3.3 V: ningún GPIO debe recibir 5 V.</li>
+      <li>Espacio: el piso de la carcasa (125 × 125 mm) solo deja libre un hueco de 50 × 20 mm al fondo. El ESP32 va en la plataforma de la derecha.</li>
+      <li>El botón está en una tapa que se quita, así que necesita un conector.</li>
+      <li>Ningún cable debe cruzar el canal ni la rampa por donde cae la pastilla.</li>
+    </ul></td></tr>
+</table>
+
+<div class="fig avoid">
+  <div class="cap">DIAGRAMA DE BLOQUES DEL SISTEMA ELECTRÓNICO</div>
+  <img src="img/diagrama_bloques.png" alt="Diagrama de bloques" style="max-height:205mm">
+  <div class="note">Rojo: alimentación de 5 V · azul: señales de 3.3 V · verde: entrada · naranja: potencia del motor · gris punteado: mecánico u opcional. Todos los bloques comparten la tierra (GND).</div>
+</div>
+
+<div class="sec azul pb">2. Lista de componentes (BOM preliminar)</div>
+<div class="hint">Incluyan únicamente los componentes que forman parte real del sistema. La BOM debe servir para saber qué comprar, qué conectar y qué revisar antes del montaje.</div>
+<table class="grid bom">
+  <tr><th>ID</th><th>Componente</th><th>Modelo / valor</th><th>Cant.</th><th>V alimentación</th><th>Función</th><th>Conexión / interfaz</th><th>Estado</th></tr>
+  <tr><td>C01</td><td>Microcontrolador (U1)</td><td>ESP32 DevKit V1, ESP32-WROOM-32, 30 pines</td><td>1</td><td>5 V por VIN (lógica 3.3 V)</td><td>Lee el botón y genera la secuencia del motor; LED integrado en GPIO2</td><td>GPIO16–19, 21, 23; USB</td><td class="e"><span class="box on">Def.</span></td></tr>
+  <tr><td>C02</td><td>Driver de motor (U2)</td><td>Módulo ULN2003 (ULN2003A + 4 LED)</td><td>1</td><td>5 V</td><td>Amplifica las 4 fases del motor; diodos de rueda libre internos</td><td>IN1–IN4 desde GPIO16–19; conector de 5 pines al motor</td><td class="e"><span class="box on">Def.</span></td></tr>
+  <tr><td>C03</td><td>Motor paso a paso (M1)</td><td>28BYJ-48 de 5 V, reducción 63.68:1</td><td>1</td><td>5 V</td><td>Gira el rotor 30° por pulsación</td><td>Conector JST de 5 pines al ULN2003</td><td class="e"><span class="box on">Def.</span></td></tr>
+  <tr><td>C04</td><td>Pulsador (SW1)</td><td>Táctil 6 × 6 × 9.5 mm, 4 patas</td><td>1</td><td>3.3 V (pull-up interno)</td><td>Pide una pastilla</td><td>GPIO23 y GND por J3</td><td class="e"><span class="box on">Def.</span></td></tr>
+  <tr><td>C05</td><td>Fuente</td><td>Adaptador de 5 V DC / 2 A, plug 5.5 × 2.1 mm</td><td>1</td><td>100–240 VAC → 5 V</td><td>Alimentación general</td><td>Jack J1</td><td class="e"><span class="box on">Def.</span></td></tr>
+  <tr><td>C06</td><td>Jack DC (J1)</td><td>Hembra 5.5 × 2.1 mm para placa</td><td>1</td><td>5 V</td><td>Entrada de alimentación</td><td>Placa de distribución</td><td class="e"><span class="box on">Pend.</span></td></tr>
+  <tr><td>C07</td><td>Diodo (D1)</td><td>Schottky SS34 (3 A, 40 V)</td><td>1</td><td>5 V</td><td>Protección contra polaridad invertida</td><td>En serie con +5V</td><td class="e"><span class="box on">Pend.</span></td></tr>
+  <tr><td>C08</td><td>Capacitores (C1, C2)</td><td>470 µF / 16 V electrolítico y 100 nF cerámico</td><td>2</td><td>5 V</td><td>Absorben los picos de corriente del motor</td><td>Entre +5V y GND</td><td class="e"><span class="box on">Pend.</span></td></tr>
+  <tr><td>C09</td><td>Jumper (JP1)</td><td>Tira de 2 pines con puente</td><td>1</td><td>5 V</td><td>Desconecta el VIN del ESP32 al programar por USB</td><td>+5V → VIN</td><td class="e"><span class="box on">Pend.</span></td></tr>
+  <tr><td>C10</td><td>Conector del botón (J3)</td><td>Dupont de 2 vías en línea (macho-hembra)</td><td>1</td><td>3.3 V</td><td>Permite quitar la tapa de servicio</td><td>Botón ↔ GPIO23 / GND</td><td class="e"><span class="box on">Pend.</span></td></tr>
+  <tr><td>C11</td><td>Zumbador (BZ1, Q1, R1)</td><td>Zumbador activo de 5 V + transistor PN2222A + resistencia de 1 kΩ</td><td>1 juego</td><td>5 V</td><td>Aviso sonoro al entregar (opcional)</td><td>GPIO21 → R1 → base de Q1</td><td class="e"><span class="box on">Pend.</span></td></tr>
+  <tr><td>C12</td><td>Placa y cableado</td><td>Perfboard de 50 × 20 mm, tiras de pines, cables Dupont de 20 cm y cable de 22 AWG</td><td>1 lote</td><td>—</td><td>Montaje fijo dentro de la carcasa</td><td>—</td><td class="e"><span class="box on">Pend.</span></td></tr>
+</table>
+<p style="margin:8px 0 4px"><b>Componentes críticos:</b></p>
+<ul class="tight" style="margin-top:0">
+  <li><b>Motor 28BYJ-48 (C03):</b> su par queda justo con la reserva llena, por eso hay una línea de llenado y el firmware gira despacio. El firmware apaga las bobinas al terminar para que no se caliente.</li>
+  <li><b>Fuente (C05):</b> debe dar ≥ 1 A. Nunca alimentar el motor desde el pin 3V3 del ESP32.</li>
+  <li><b>ESP32 (C01):</b> su lógica es de 3.3 V y no tolera 5 V en los GPIO. GPIO16 y 17 solo están libres en placas WROOM-32; en placas WROVER los ocupa la PSRAM.</li>
+  <li><b>D1 (C07):</b> baja ≈ 0.4 V, así que llegan unos 4.6 V, suficiente para el motor y el VIN.</li>
+</ul>
+<p style="margin:6px 0"><b>Componentes todavía pendientes:</b> C06 a C12. Son para el montaje fijo. Los módulos C01 a C04 y la fuente ya funcionan en el prototipo; hasta ahora se probaron en protoboard con un módulo MB102. El zumbador (C11) es opcional: si no se monta, el firmware usa <code>PIN_BUZZER = -1</code>.</p>
+
+<div class="sec gris">3. Esquemático electrónico en software EDA</div>
+<div class="hint">Realicen el esquemático en un software EDA. Organícenlo por bloques funcionales (por ejemplo: alimentación, microcontrolador, entradas/sensores, salidas/actuadores y comunicación). Utilicen símbolos eléctricos normalizados.</div>
+<table class="check gris">
+  <tr><td><span class="box on">Cajetín / bloque de título</span></td><td>Proyecto, equipo, fecha (2026-12-01) y versión (V4.1) en el cajetín de KiCad, en hoja A3.</td></tr>
+  <tr><td><span class="box on">Bloques funcionales</span></td><td>1. Alimentación · 2. Microcontrolador · 3. Driver y motor · 4. Entrada · 5. Salida (zumbador).</td></tr>
+  <tr><td><span class="box on">Símbolos adecuados</span></td><td>Símbolos de la librería oficial de KiCad: ULN2003A, motor unipolar de 5 hilos, SW_Push, D_Schottky, C_Polarized, PN2222A, Buzzer, Barrel_Jack. El ESP32 DevKit es un símbolo propio con sus 30 pines reales.</td></tr>
+  <tr><td><span class="box on">Etiquetas de red</span></td><td>+5V, GND, VIN_JACK, ESP_VIN, IN1–IN4, BOBINA_A–D, BOTON, BUZZER, BZ_BASE, BZ_NEG.</td></tr>
+  <tr><td><span class="box on">Pines / conexiones</span></td><td>Los números de pin coinciden con el ESP32 DevKit V1 y con el ULN2003A; los pines que no se usan llevan marca de no conexión.</td></tr>
+</table>
+
+<div class="fig">
+  <div class="cap">Detalle legible de los bloques del esquemático (recortes de la misma hoja de KiCad)</div>
+  <div class="two">
+    <div><img src="img/sch_bloque_micro.png" alt="Bloque microcontrolador"></div>
+    <div><img src="img/sch_bloque_driver.png" alt="Bloque driver y motor"><img src="img/sch_bloque_alimentacion.png" alt="Bloque alimentación" style="margin-top:6px"></div>
+  </div>
+</div>
+
+<div class="rotpage">
+  <div class="cap"><b>ESQUEMÁTICO COMPLETO EXPORTADO DESDE KICAD</b> (hoja A3 girada; archivo editable en <code>Pastillero_V4/Electronica_KiCad/Pastillero_V4_electronica.kicad_sch</code>, PDF vectorial en <code>Pastillero_V4_electronica.pdf</code>)</div>
+  <img src="img/esquematico_rotado.png" alt="Esquemático KiCad">
+</div>
+
+<div class="sec durazno">4. Conexiones y distribución física del ensamblaje electrónico</div>
+<div class="hint">Esta etapa traduce el esquemático a la forma en que se montará físicamente. Muestren dónde quedará cada módulo y cómo se conectará. No se evalúa todavía la soldadura final, sino que el montaje propuesto sea entendible y coherente.</div>
+<table class="grid conn">
+  <tr><th>Origen</th><th>Pin / señal</th><th>Destino</th><th>Pin / señal</th><th>Nivel / V</th><th>Observación</th></tr>
+  <tr><td>Adaptador 5 V</td><td>Plug + / −</td><td>J1 (perfboard)</td><td>Centro / camisa</td><td>5 V</td><td>Entra por el paso de cable de la pared derecha</td></tr>
+  <tr><td>J1</td><td>Centro (+)</td><td>D1 SS34</td><td>Ánodo</td><td>5 V</td><td>El cátodo de D1 es el riel +5V (≈ 4.6 V); C1 y C2 van entre +5V y GND</td></tr>
+  <tr><td>Riel +5V / GND</td><td>+5V / GND</td><td>Módulo ULN2003</td><td>+ / −</td><td>5 V</td><td>Cable de 2 hilos hacia el piso, al fondo a la izquierda</td></tr>
+  <tr><td>Riel +5V</td><td>+5V (por JP1)</td><td>ESP32 DevKit</td><td>VIN (pin 15)</td><td>5 V</td><td>Quitar JP1 al programar por USB</td></tr>
+  <tr><td>Riel GND</td><td>GND</td><td>ESP32 DevKit</td><td>GND (pin 14)</td><td>0 V</td><td>Tierra común obligatoria</td></tr>
+  <tr><td>ESP32</td><td>GPIO16 / 17 / 18 / 19</td><td>Módulo ULN2003</td><td>IN1 / IN2 / IN3 / IN4</td><td>3.3 V</td><td>4 cables Dupont; el orden fija el sentido de giro</td></tr>
+  <tr><td>Módulo ULN2003</td><td>Conector de 5 pines (OUT1–4 + común)</td><td>Motor 28BYJ-48</td><td>5 hilos</td><td>5 V</td><td>Conector con llave; el cable baja por detrás de la bancada</td></tr>
+  <tr><td>Pulsador SW1 (tapa)</td><td>Patas opuestas en diagonal</td><td>J3 → ESP32</td><td>GPIO23 / GND (pin 30 / 17)</td><td>3.3 V</td><td>Activo en bajo con pull-up interno; J3 permite quitar la tapa</td></tr>
+  <tr><td>ESP32</td><td>GPIO21</td><td>R1 1 kΩ → Q1</td><td>Base de Q1</td><td>3.3 V</td><td>Q1 enciende el zumbador (BZ1 + a +5V). Opcional</td></tr>
+  <tr><td>ESP32</td><td>GPIO2</td><td>LED integrado</td><td>—</td><td>3.3 V</td><td>Se enciende mientras gira el motor</td></tr>
+  <tr><td>ESP32</td><td>USB</td><td>PC</td><td>USB</td><td>5 V</td><td>Programación y monitor serie (115200)</td></tr>
+</table>
+
+<div class="two" style="margin-top:8px">
+  <div class="fig" style="flex:1.55">
+    <div class="cap">DISTRIBUCIÓN FÍSICA / ENSAMBLAJE ELECTRÓNICO PROPUESTO</div>
+    <img src="img/distribucion_fisica.png" alt="Distribución física" style="max-height:104mm">
+  </div>
+  <div style="flex:1">
+    <div class="fig" style="margin-top:0">
+      <div class="cap">Montaje de prueba actual (26/11/2026)</div>
+      <img src="img/montaje_prueba_protoboard.jpg" alt="Montaje de prueba en protoboard" style="max-height:46mm">
+      <div class="note">ESP32, ULN2003 y MB102 en protoboard, fuera de la caja. Así ya entrega pastillas.</div>
+    </div>
+    <p style="font-size:8.2pt;margin:4px 0 0"><b>Elementos que se ven en la distribución:</b></p>
+    <ul class="tight" style="font-size:8pt;margin-left:14px">
+      <li><b>Controlador:</b> U1 en la plataforma de la derecha, con el USB hacia el frente.</li>
+      <li><b>Fuente:</b> adaptador por el paso de cable, hacia J1 en la perfboard del fondo.</li>
+      <li><b>Driver:</b> U2 en el piso, a la izquierda.</li>
+      <li><b>Actuador:</b> M1 sobre la bancada, con su cable de 5 hilos.</li>
+      <li><b>Entrada:</b> SW1 en la tapa 21, con su conector J3.</li>
+      <li><b>Conectores:</b> J1, J3, JP1 y los Dupont hacia IN1–IN4.</li>
+      <li><b>Comprobado en el CAD:</b> la perfboard no choca con nada y ningún cable cruza el canal ni la rampa.</li>
+    </ul>
+  </div>
+</div>
+
+
+<div class="sec oliva pb">5. Validación y revisión antes del montaje</div>
+<div class="hint">Antes de montar físicamente, revisen que el esquema no presente errores evidentes. Cuando el software EDA lo permita, ejecuten la Verificación de Reglas Eléctricas (ERC). Si tienen subcircuitos críticos, pueden documentar una simulación o prueba previa.</div>
+<table class="grid val">
+  <tr><th>Revisión</th><th>Estado</th><th>Observación / corrección</th></tr>
+  <tr><td>Polaridad de alimentación correcta</td><td><span class="box on">OK</span><span class="box">Corregir</span><span class="box">N/A</span></td><td>D1 tiene el ánodo en el jack y el cátodo en +5V; el (+) de C1 va a +5V. Comprobado en la netlist.</td></tr>
+  <tr><td>Voltajes compatibles entre módulos</td><td><span class="box on">OK</span><span class="box">Corregir</span><span class="box">N/A</span></td><td>Los GPIO de 3.3 V excitan el ULN2003A, que conduce con VI(on) ≤ 2.4 V a 200 mA. El ESP32 solo recibe 5 V en VIN; ningún GPIO está unido a +5V.</td></tr>
+  <tr><td>GND común donde corresponde</td><td><span class="box on">OK</span><span class="box">Corregir</span><span class="box">N/A</span></td><td>Jack, ESP32 (2 pines GND), ULN2003, pulsador, C1, C2 y Q1 están en la misma red GND.</td></tr>
+  <tr><td>Pines sin conflictos</td><td><span class="box on">OK</span><span class="box">Corregir</span><span class="box">N/A</span></td><td>Se usan GPIO16–19, 21 y 23. Los pines de arranque (0, 12 y 15) quedan libres y el GPIO2 solo lleva su LED integrado.</td></tr>
+  <tr><td>Drivers adecuados para actuadores</td><td><span class="box on">OK</span><span class="box">Corregir</span><span class="box">N/A</span></td><td>El ULN2003A da hasta 500 mA por canal, frente a ≈ 100 mA por bobina, y trae diodos de rueda libre (COM a +5V). El zumbador va con el transistor Q1, no directo del GPIO.</td></tr>
+  <tr><td>Protecciones necesarias consideradas</td><td><span class="box on">OK</span><span class="box">Corregir</span><span class="box">N/A</span></td><td>D1 protege la polaridad, C1 y C2 desacoplan, el firmware apaga las bobinas al terminar y JP1 evita alimentar el VIN por dos lados. Opcional: polifusible de 1 A.</td></tr>
+  <tr><td>Conectores / terminales definidos</td><td><span class="box on">OK</span><span class="box">Corregir</span><span class="box">N/A</span></td><td>J1 jack de 5.5 × 2.1, conector JST de 5 pines del motor, J3 Dupont del botón, JP1 y Dupont a IN1–IN4.</td></tr>
+  <tr><td>ERC ejecutado (si aplica)</td><td><span class="box on">OK</span><span class="box">Corregir</span><span class="box">N/A</span></td><td>KiCad 7 no trae ERC por línea de comandos, así que se aplicaron sus reglas a la netlist exportada por KiCad: 10 de 10 sin errores. Se comprobó que el script detecta errores introducidos a propósito. Al abrir el archivo en KiCad: Inspeccionar → ERC.</td></tr>
+  <tr><td>Subcircuito crítico probado o simulado (si aplica)</td><td><span class="box on">OK</span><span class="box">Corregir</span><span class="box">N/A</span></td><td>ESP32 + ULN2003 + 28BYJ-48 + pulsador ya funcionaron en protoboard en el prototipo físico (26/11/2026). La lógica del firmware se probó además en simulación: 10 casos y 1000 vueltas.</td></tr>
+  <tr><td>Esquema coincide con BOM y montaje</td><td><span class="box on">OK</span><span class="box">Corregir</span><span class="box">N/A</span></td><td>Las mismas referencias (U1, U2, M1, SW1, J1, J3, D1, C1, C2, JP1, R1, Q1, BZ1) aparecen en el esquemático, la BOM, la tabla de conexiones y el plano. Los pines coinciden con el firmware.</td></tr>
+</table>
+
+<div class="fig avoid" style="margin-top:8px">
+  <div class="cap">EVIDENCIA DE VALIDACIÓN: revisión equivalente a ERC sobre la netlist de KiCad (<code>validar_electronica.py</code>)</div>
+<pre class="term">$ kicad-cli sch export netlist --format kicadxml -o netlist.xml Pastillero_V4_electronica.kicad_sch
+$ python validar_electronica.py
+REVISION ELECTRICA (equivalente a ERC) - Pastillero V4
+Componentes: 13   Redes conectadas: 16   Pines marcados sin conexión: 27
+Redes con PWR_FLAG: +5V, ESP_VIN, GND, VIN_JACK
+[<span class="ok">OK</span>] Pines sin conectar o etiquetas colgadas
+[<span class="ok">OK</span>] Entradas de alimentación con fuente (power_in &lt;- PWR_FLAG / power_out)
+[<span class="ok">OK</span>] Sin conflictos de salidas en una misma red
+[<span class="ok">OK</span>] Entradas lógicas con excitación (ULN2003 I1-I4, base de Q1)
+[<span class="ok">OK</span>] GND común: jack, ESP32 (2 pines), ULN2003, pulsador, C1, C2 y Q1
+[<span class="ok">OK</span>] Polaridad: D1 ánodo-&gt;jack, cátodo-&gt;+5V; C1 (+) a +5V
+[<span class="ok">OK</span>] Niveles: GPIO 3.3 V -&gt; entradas del ULN2003A (VI(on) &lt;= 2.4 V a 200 mA)
+[<span class="ok">OK</span>] Ningún GPIO del ESP32 unido a +5V
+[<span class="ok">OK</span>] Pines iguales al firmware (pastillero_esp32.ino)
+[<span class="ok">OK</span>] Pines de arranque libres (GPIO0, 2, 12, 15 sin carga externa)
+Pines del firmware frente al esquemático:
+  PIN_IN1 = GPIO16 -&gt; IN1 -&gt; U1 GPIO16/RX2 OK    PIN_IN2 = GPIO17 -&gt; IN2 -&gt; U1 GPIO17/TX2 OK
+  PIN_IN3 = GPIO18 -&gt; IN3 -&gt; U1 GPIO18     OK    PIN_IN4 = GPIO19 -&gt; IN4 -&gt; U1 GPIO19     OK
+  PIN_BOTON = GPIO23 -&gt; BOTON -&gt; U1 GPIO23 OK   PIN_BUZZER = GPIO21 -&gt; BUZZER -&gt; U1 GPIO21 OK
+Errores: 0    Avisos: 2 (GPIO16/17 solo en WROOM-32; quitar JP1 al programar por USB)
+RESULTADO: <span class="ok">SIN ERRORES</span></pre>
+</div>
+
+<p style="margin:10px 0 3px"><b>Cambios realizados después de la revisión:</b></p>
+<ul class="tight">
+  <li>Respecto al montaje de prueba en protoboard se añadieron D1 (polaridad), C1 y C2 (picos del motor) y JP1, para poder programar por USB sin alimentar el VIN por dos lados.</li>
+  <li>El zumbador se maneja con el transistor Q1 y la resistencia R1 en lugar de conectarlo directo al GPIO21, para no superar la corriente del pin.</li>
+  <li>La placa de distribución se ubicó en el único hueco libre del piso (50 × 20 mm al fondo), comprobado contra el CAD de la carcasa. Ningún cable cruza el canal ni la rampa.</li>
+  <li>Se cruzaron los pines del esquemático con el firmware (GPIO16–19, 21 y 23) para que el código no tenga que cambiar.</li>
+</ul>
+
+<div class="sec oliva" style="margin-top:12px">FINAL. Paquete de entrega</div>
+<table class="check oliva">
+  <tr><td><span class="box on">BOM actualizada</span></td><td>Sección 2 y <code>Electronica_KiCad/BOM_electronica.csv</code>.</td></tr>
+  <tr><td><span class="box on">Esquemático completo</span></td><td><code>Pastillero_V4_electronica.pdf</code> (vectorial) y <code>.svg</code>.</td></tr>
+  <tr><td><span class="box on">Archivo EDA</span></td><td><code>Pastillero_V4_electronica.kicad_sch</code> y <code>.kicad_pro</code>, que abren en KiCad 7 u 8. Se regeneran con <code>generar_esquematico.py</code>.</td></tr>
+  <tr><td><span class="box on">Distribución / ensamblaje</span></td><td>Plano <code>distribucion_fisica.png</code> y la tabla de conexiones de la sección 4.</td></tr>
+  <tr><td><span class="box on">Validación</span></td><td><code>validar_electronica.py</code> → <code>validacion_electrica.txt</code> (0 errores).</td></tr>
+  <tr><td><span class="box on">Coherencia total</span></td><td>BOM, esquemático, conexiones, montaje y firmware usan las mismas referencias y pines.</td></tr>
+</table>
+<p style="margin-top:8px">Resultado de esta etapa: sistema electrónico documentado y listo para pasar al montaje físico y pruebas de integración.</p>
+<p class="muted" style="font-size:8.4pt">Todos los archivos están en el repositorio del proyecto: <code>Pastillero_V4/Electronica_KiCad/</code>. Prototipo en pruebas: no debe usarse como único medio para administrar medicación.</p>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+{
+  "checks": [
+    {
+      "check": "Pines sin conectar o etiquetas colgadas",
+      "ok": true
+    },
+    {
+      "check": "Entradas de alimentación con fuente (power_in <- PWR_FLAG / power_out)",
+      "ok": true
+    },
+    {
+      "check": "Sin conflictos de salidas en una misma red",
+      "ok": true
+    },
+    {
+      "check": "Entradas lógicas con excitación (ULN2003 I1-I4, base de Q1)",
+      "ok": true
+    },
+    {
+      "check": "GND común: jack, ESP32 (2 pines), ULN2003, pulsador, C1, C2 y Q1",
+      "ok": true
+    },
+    {
+      "check": "Polaridad: D1 ánodo->jack, cátodo->+5V; C1 (+) a +5V",
+      "ok": true
+    },
+    {
+      "check": "Niveles: GPIO 3.3 V -> entradas del ULN2003A (VI(on) <= 2.4 V a 200 mA)",
+      "ok": true
+    },
+    {
+      "check": "Ningún GPIO del ESP32 unido a +5V",
+      "ok": true
+    },
+    {
+      "check": "Pines iguales al firmware (pastillero_esp32.ino)",
+      "ok": true
+    },
+    {
+      "check": "Pines de arranque libres (GPIO0, 2, 12, 15 sin carga externa)",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "GPIO16 y GPIO17 sirven en placas ESP32-WROOM-32; en placas WROVER están ocupados por la PSRAM.",
+    "Quitar JP1 al programar por USB si la placa no tiene diodo entre USB y VIN."
+  ],
+  "firmware_pins": [
+    {
+      "const": "PIN_IN1",
+      "gpio": 16,
+      "net": "IN1",
+      "esp_pin": "GPIO16/RX2",
+      "ok": true
+    },
+    {
+      "const": "PIN_IN2",
+      "gpio": 17,
+      "net": "IN2",
+      "esp_pin": "GPIO17/TX2",
+      "ok": true
+    },
+    {
+      "const": "PIN_IN3",
+      "gpio": 18,
+      "net": "IN3",
+      "esp_pin": "GPIO18",
+      "ok": true
+    },
+    {
+      "const": "PIN_IN4",
+      "gpio": 19,
+      "net": "IN4",
+      "esp_pin": "GPIO19",
+      "ok": true
+    },
+    {
+      "const": "PIN_BOTON",
+      "gpio": 23,
+      "net": "BOTON",
+      "esp_pin": "GPIO23",
+      "ok": true
+    },
+    {
+      "const": "PIN_BUZZER",
+      "gpio": 21,
+      "net": "BUZZER",
+      "esp_pin": "GPIO21",
+      "ok": true
+    }
+  ],
+  "components": {
+    "BZ1": "Zumbador activo 5 V",
+    "C1": "470uF 16V",
+    "C2": "100nF",
+    "D1": "SS34 (polaridad)",
+    "J1": "Jack DC 5.5x2.1 (5 V 2 A)",
+    "J3": "Conector 2 pines (tapa)",
+    "JP1": "VIN ESP32 (quitar al programar por USB)",
+    "M1": "28BYJ-48 5 V",
+    "Q1": "PN2222A",
+    "R1": "1k",
+    "SW1": "Pulsador tactil 6x6",
+    "U1": "ESP32 DevKit V1 (WROOM-32)",
+    "U2": "ULN2003A (modulo ULN2003)"
+  }
+}
