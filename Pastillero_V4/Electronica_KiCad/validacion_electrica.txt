@@ -1,0 +1,30 @@
+REVISION ELECTRICA (equivalente a ERC) - Pastillero V4
+========================================================
+Componentes: 13   Redes conectadas: 16   Pines marcados sin conexión: 27
+Redes con PWR_FLAG: +5V, ESP_VIN, GND, VIN_JACK
+
+[OK] Pines sin conectar o etiquetas colgadas
+[OK] Entradas de alimentación con fuente (power_in <- PWR_FLAG / power_out)
+[OK] Sin conflictos de salidas en una misma red
+[OK] Entradas lógicas con excitación (ULN2003 I1-I4, base de Q1)
+[OK] GND común: jack, ESP32 (2 pines), ULN2003, pulsador, C1, C2 y Q1
+[OK] Polaridad: D1 ánodo->jack, cátodo->+5V; C1 (+) a +5V
+[OK] Niveles: GPIO 3.3 V -> entradas del ULN2003A (VI(on) <= 2.4 V a 200 mA)
+[OK] Ningún GPIO del ESP32 unido a +5V
+[OK] Pines iguales al firmware (pastillero_esp32.ino)
+[OK] Pines de arranque libres (GPIO0, 2, 12, 15 sin carga externa)
+
+Pines del firmware frente al esquemático:
+  PIN_IN1     = GPIO16  -> red IN1     -> U1 GPIO16/RX2  OK
+  PIN_IN2     = GPIO17  -> red IN2     -> U1 GPIO17/TX2  OK
+  PIN_IN3     = GPIO18  -> red IN3     -> U1 GPIO18      OK
+  PIN_IN4     = GPIO19  -> red IN4     -> U1 GPIO19      OK
+  PIN_BOTON   = GPIO23  -> red BOTON   -> U1 GPIO23      OK
+  PIN_BUZZER  = GPIO21  -> red BUZZER  -> U1 GPIO21      OK
+
+Errores: 0
+Avisos: 2
+  - GPIO16 y GPIO17 sirven en placas ESP32-WROOM-32; en placas WROVER están ocupados por la PSRAM.
+  - Quitar JP1 al programar por USB si la placa no tiene diodo entre USB y VIN.
+
+RESULTADO: SIN ERRORES

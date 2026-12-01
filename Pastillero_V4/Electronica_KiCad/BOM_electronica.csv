@@ -1,0 +1,13 @@
+ID,Referencia,Componente,Modelo / valor,Cantidad,V alimentacion,Funcion,Conexion / interfaz,Estado
+C01,U1,Microcontrolador,ESP32 DevKit V1 (ESP32-WROOM-32 / 30 pines),1,5 V por VIN (logica 3.3 V),Lee el boton y genera la secuencia del motor; LED integrado en GPIO2,GPIO16-19 / GPIO21 / GPIO23 / USB,Definido
+C02,U2,Driver de motor,Modulo ULN2003 (ULN2003A + 4 LED),1,5 V,Amplifica las 4 fases del motor (diodos de rueda libre internos),IN1-IN4 <- GPIO16-19; conector de 5 pines al motor,Definido
+C03,M1,Motor paso a paso,28BYJ-48 5 V (reduccion 63.68:1),1,5 V,Gira el rotor 30 grados por pulsacion,Conector JST de 5 pines al ULN2003,Definido
+C04,SW1,Pulsador,Tactil 6x6x9.5 mm (4 patas),1,3.3 V (pull-up interno),Pide una pastilla,GPIO23 y GND a traves de J3,Definido
+C05,-,Fuente,Adaptador 5 V DC 2 A (plug 5.5x2.1 mm centro positivo),1,100-240 VAC -> 5 V,Alimentacion general,Jack J1,Definido
+C06,J1,Jack DC,Hembra 5.5x2.1 mm para placa,1,5 V,Entrada de alimentacion,Placa de distribucion,Pendiente
+C07,D1,Diodo Schottky,SS34 (3 A / 40 V),1,5 V,Proteccion contra polaridad invertida,En serie con +5V,Pendiente
+C08,C1 C2,Capacitores,470 uF 16 V electrolitico + 100 nF ceramico,2,5 V,Absorben los picos de corriente del motor,Entre +5V y GND,Pendiente
+C09,JP1,Jumper,Tira de 2 pines + puente,1,5 V,Separa VIN del ESP32 al programar por USB,+5V -> VIN,Pendiente
+C10,J3,Conector del boton,Dupont 2 vias en linea (macho-hembra),1,3.3 V,Permite quitar la tapa de servicio,Boton <-> GPIO23 / GND,Pendiente
+C11,BZ1 Q1 R1,Zumbador (opcional),Zumbador activo 5 V + PN2222A + 1 kOhm,1 juego,5 V,Aviso sonoro al entregar,GPIO21 -> R1 -> base de Q1,Pendiente (opcional)
+C12,-,Placa y cableado,Perfboard 50x20 mm + tiras de pines + cables Dupont 20 cm + cable 22 AWG,1 lote,-,Montaje fijo dentro de la carcasa,-,Pendiente

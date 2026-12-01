@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "filename": "Pastillero_V4_electronica.kicad_pro",
+    "version": 1
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "591c8c87-a8fa-551d-a5bf-67413bdcdb5b",
+      ""
+    ]
+  ],
+  "text_variables": {}
+}

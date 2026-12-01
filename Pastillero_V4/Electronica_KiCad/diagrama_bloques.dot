@@ -1,0 +1,31 @@
+
+digraph G {
+  graph [rankdir=TB, fontname="Liberation Sans", fontsize=11, nodesep=0.5, ranksep=0.45, pad=0.2, bgcolor="white"];
+  node  [shape=box, style="rounded,filled", fontname="Liberation Sans", fontsize=11, fillcolor="#f2f4f7", color="#5b6470", penwidth=1.2, margin="0.15,0.08"];
+  edge  [fontname="Liberation Sans", fontsize=9, penwidth=1.6, arrowsize=0.7];
+
+  adap [label="Adaptador externo\n5 V / 2 A", fillcolor="#fdecea", color="#c0392b"];
+  dist [label="Placa de distribucion\nJ1 jack 5.5x2.1 · D1 SS34\nC1 470 uF · C2 100 nF · JP1", fillcolor="#fdecea", color="#c0392b"];
+  pc   [label="PC (USB)\nprogramacion y\nmonitor serie 115200", style="rounded,dashed", fillcolor="white"];
+  esp  [label="ESP32 DevKit V1\n(WROOM-32)\nlogica 3.3 V\nLED integrado GPIO2", fillcolor="#e8f1f8", color="#1f5f8b", penwidth=1.8];
+  btn  [label="Pulsador 6x6 (tapa)\nconector J3 en linea", fillcolor="#e8f6ee", color="#1d7a4f"];
+  uln  [label="Modulo ULN2003\n(ULN2003A + LED)", fillcolor="#fdf2e3", color="#d68910"];
+  mot  [label="Motor 28BYJ-48\n5 V · 4075.77\nmedios pasos/vuelta", fillcolor="#fdf2e3", color="#d68910"];
+  rot  [label="Rotor de 12 cavidades\n30° por pulsacion\n= 1 pastilla", shape=box, style="rounded,dashed", fillcolor="white", color="#7f8c8d"];
+  bz   [label="Zumbador activo\n+ Q1 PN2222A, R1 1k\n(opcional)", style="rounded,filled,dashed", fillcolor="#fbfbfb"];
+
+  adap -> dist [label="5 V", color="#c0392b", fontcolor="#c0392b"];
+  dist -> esp  [label="+5V -> JP1 -> VIN", color="#c0392b", fontcolor="#c0392b"];
+  dist -> uln  [label="+5V (+) / GND (-)", color="#c0392b", fontcolor="#c0392b"];
+  dist -> bz   [label="+5V", color="#c0392b", fontcolor="#c0392b", style=dashed];
+  pc   -> esp  [label="USB", style=dashed, color="#7f8c8d", dir=both];
+  btn  -> esp  [label="BOTON -> GPIO23\n(pull-up interno)", color="#1d7a4f", fontcolor="#1d7a4f"];
+  esp  -> uln  [label="IN1-IN4\nGPIO16, 17, 18, 19", color="#1f5f8b", fontcolor="#1f5f8b"];
+  esp  -> bz   [label="GPIO21", color="#1f5f8b", fontcolor="#1f5f8b", style=dashed];
+  uln  -> mot  [label="4 fases + comun\nconector 5 pines", color="#d68910", fontcolor="#d68910"];
+  mot  -> rot  [label="eje D5\n(prisionero M3)", color="#7f8c8d", fontcolor="#7f8c8d", style=dashed];
+
+  {rank=same; adap; pc;}
+  {rank=same; dist; btn;}
+  {rank=same; uln; bz;}
+}
